@@ -14,11 +14,16 @@ untested XSHUT pin.
 |---|---|
 | MCP23017 VCC/GND | XIAO 3.3V / GND |
 | MCP23017 SDA/SCL | XIAO D4/D5 (main bus, addr 0x20) |
-| MCP23017 GPB0 → TOF-0 XSHUT | −90° left wall sensor |
-| MCP23017 GPB1 → TOF-1 XSHUT | −30° diagonal-left sensor |
-| MCP23017 GPB2 → TOF-2 XSHUT | 0° front sensor |
-| MCP23017 GPB3 → TOF-3 XSHUT | +30° diagonal-right sensor |
-| MCP23017 GPB4 → TOF-4 XSHUT | +90° right wall sensor |
+| MCP23017 GPA0 → TOF-0 XSHUT | −90° left wall sensor |
+| MCP23017 GPA1 → TOF-1 XSHUT | −30° diagonal-left sensor |
+| MCP23017 GPA2 → TOF-2 XSHUT | 0° front sensor |
+| MCP23017 GPA3 → TOF-3 XSHUT | +30° diagonal-right sensor |
+| MCP23017 GPA4 → TOF-4 XSHUT | +90° right wall sensor |
+
+> **Heads up:** port A is also where the full robot design puts motor
+> direction/STBY (`src/config.h`). That's fine for this sensor-only rig,
+> but XSHUT and the motor driver can't share GPA0-4 once both are on the
+> board — move one of them to port B before final integration.
 | All 5× VL53L0X VIN/GND | XIAO 3.3V / GND (shared) |
 | All 5× VL53L0X SDA/SCL | XIAO D4/D5 (shared main bus) |
 

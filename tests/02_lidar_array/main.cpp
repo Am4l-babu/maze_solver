@@ -23,11 +23,13 @@
 #define ADDR_MCP23017 0x20
 #define NUM_TOF       5
 
-// MCP23017 port B, pins 8-12 (GPB0-GPB4) drive XSHUT for TOF-0..4.
-// Port A (pins 0-4) is reserved for motor direction/STBY on the real
-// robot — kept clear here even though this test never touches a motor,
-// so the pin map matches the final wiring exactly.
-const uint8_t XSHUT_PIN[NUM_TOF] = {8, 9, 10, 11, 12};
+// MCP23017 port A, pins 0-4 (GPA0-GPA4) drive XSHUT for TOF-0..4, matching
+// the current bring-up wiring. NOTE: this is the same port the full robot
+// design uses for motor direction/STBY (src/config.h) -- fine for this
+// sensor-only rig since no motor driver is on the bus yet, but XSHUT and
+// motor control can't share GPA0-4 once the driver is added. Move one of
+// them to port B (GPB0-4) before final integration.
+const uint8_t XSHUT_PIN[NUM_TOF] = {0, 1, 2, 3, 4};
 
 // Channel -> mounted angle, matches src/config.h in the main firmware.
 const char* SENSOR_NAME[NUM_TOF] = {
