@@ -52,7 +52,7 @@ The original design brief mounted diagonals at ±45° (classic micromouse). This
 | TOF-3 | +30° | **Diagonal-right** — sees corner approach |
 | TOF-4 | +90° | Right wall / centering |
 
-Read [docs/WIRING.md](#foving-shroud-build-spec) for the shroud design formula, bore-length table, and 3D-print recipe.
+Read [docs/WIRING.md](docs/WIRING.md#fov-limiting-shroud-blinder) for the shroud design formula, bore-length table, and 3D-print recipe.
 
 ---
 
